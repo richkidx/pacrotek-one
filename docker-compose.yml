@@ -1,0 +1,46 @@
+# Local / single-server deployment. For staging and production use a managed
+# PostgreSQL and secrets from your platform's secret store instead of .env.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: pacrotek
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pacrotek}
+      POSTGRES_DB: pacrotek_one
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pacrotek -d pacrotek_one"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    build: { context: ., target: tools }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://pacrotek:${POSTGRES_PASSWORD:-pacrotek}@db:5432/pacrotek_one?schema=public
+    command: ["sh", "-c", "npx prisma migrate deploy && npx tsx scripts/bootstrap.ts"]
+    depends_on: { db: { condition: service_healthy } }
+
+  app:
+    build: { context: ., target: app }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://pacrotek:${POSTGRES_PASSWORD:-pacrotek}@db:5432/pacrotek_one?schema=public
+      STORAGE_LOCAL_DIR: /app/storage
+    ports: ["3000:3000"]
+    volumes: [documents:/app/storage]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+
+  worker:
+    build: { context: ., target: tools }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://pacrotek:${POSTGRES_PASSWORD:-pacrotek}@db:5432/pacrotek_one?schema=public
+    command: ["npm", "run", "worker"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  documents:

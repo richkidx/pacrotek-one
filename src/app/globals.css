@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 217 83% 45%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 220 9% 42%;
+    --border: 220 14% 88%;
+    --input: 220 14% 84%;
+    --ring: 217 83% 45%;
+    --destructive: 0 72% 48%;
+  }
+  .dark {
+    --background: 222 40% 8%;
+    --foreground: 210 30% 96%;
+    --card: 222 36% 12%;
+    --card-foreground: 210 30% 96%;
+    --primary: 217 85% 58%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 222 28% 17%;
+    --muted-foreground: 218 14% 68%;
+    --border: 222 24% 22%;
+    --input: 222 22% 28%;
+    --ring: 217 85% 58%;
+    --destructive: 0 70% 55%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "tnum" 1; }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; }
+  .page-title { @apply text-2xl font-semibold tracking-tight; }
+  .field-label { @apply text-xs font-medium text-muted-foreground; }
+}
+
+/* Chart roles (dataviz reference palette; dark steps selected, not flipped) */
+:root { --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --chart-grid: #e5e7eb; --chart-text: #4b5563; }
+.dark { --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --chart-grid: #2a3446; --chart-text: #9ca3af; }
