@@ -12,5 +12,5 @@ Before Phase 1 goes live:
 1. Management verifies every rate card.
 2. Set the GCT rate and the expense threshold with the accountant.
 3. Configure a mail transport for password resets.
-4. Replace `public/logo.svg` and `src/components/layout/logo.tsx` with the official Pacrotek logo. They are placeholders.
+4. ~~Official Pacrotek logo~~ — done (`public/brand/`, `src/components/layout/logo.tsx`).
 5. Build and test the Docker image in CI.

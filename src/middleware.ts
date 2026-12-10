@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC = ["/login", "/forgot-password", "/reset-password", "/api/auth/login", "/api/auth/forgot", "/api/auth/reset", "/api/health", "/manifest.webmanifest", "/icon.svg", "/logo.svg", "/sw.js", "/offline.html"];
+const PUBLIC = ["/login", "/forgot-password", "/reset-password", "/api/auth/login", "/api/auth/forgot", "/api/auth/reset", "/api/health", "/manifest.webmanifest", "/brand", "/sw.js", "/offline.html"];
 
 /** Edge gate: cheap cookie presence check + security headers. Real session validation happens server-side. */
 export function middleware(req: NextRequest) {

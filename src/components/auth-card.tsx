@@ -4,7 +4,7 @@ export function AuthCard({ title, subtitle, children }: { title: string; subtitl
   return (
     <div className="flex min-h-screen">
       <div className="hidden w-1/2 flex-col justify-between bg-navy p-10 text-white lg:flex">
-        <Logo />
+        <Logo variant="full" />
         <div>
           <h2 className="text-3xl font-semibold leading-tight">Every job tracked<br />from request to payment.</h2>
           <p className="mt-3 max-w-md text-sm text-blue-200/80">Projects, work orders, purchase orders, invoicing, expenses and profitability for telecommunications field operations across all 14 parishes of Jamaica.</p>

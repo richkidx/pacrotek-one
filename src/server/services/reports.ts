@@ -159,19 +159,27 @@ export async function toPdf(r: Report, companyName: string): Promise<Buffer> {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  let mark: Awaited<ReturnType<typeof doc.embedPng>> | null = null;
+  try {
+    const { readFile } = await import("node:fs/promises");
+    const { join } = await import("node:path");
+    mark = await doc.embedPng(await readFile(join(process.cwd(), "public/brand/pacrotek-mark.png")));
+  } catch { mark = null; } // logo is cosmetic: never fail an export over it
   const W = 842, H = 595, M = 30; // A4 landscape
   const cols = r.columns.slice(0, 11);
   const colW = (W - 2 * M) / cols.length;
   let page = doc.addPage([W, H]);
   let y = H - M;
   const header = () => {
-    page.drawText("PACROTEK ONE", { x: M, y: y - 14, size: 16, font: bold, color: rgb(0.04, 0.12, 0.23) });
-    page.drawText(companyName, { x: M, y: y - 28, size: 9, font, color: rgb(0.3, 0.3, 0.3) });
+    const tx = mark ? M + 36 : M;
+    if (mark) page.drawImage(mark, { x: M, y: y - 30, width: 30, height: 30 });
+    page.drawText("PACROTEK ONE", { x: tx, y: y - 14, size: 16, font: bold, color: rgb(0.04, 0.12, 0.23) });
+    page.drawText(companyName, { x: tx, y: y - 28, size: 9, font, color: rgb(0.3, 0.3, 0.3) });
     page.drawText(r.title, { x: W - M - bold.widthOfTextAtSize(r.title, 13), y: y - 14, size: 13, font: bold });
     const gen = `Generated ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`;
     page.drawText(gen, { x: W - M - font.widthOfTextAtSize(gen, 8), y: y - 28, size: 8, font });
     y -= 36;
-    page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 1.5, color: rgb(0.1, 0.35, 0.85) }); // border line beneath header
+    page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 1.5, color: rgb(0.341, 0.604, 0.867) }); // brand-blue border line beneath header
     y -= 16;
     cols.forEach((c, i) => page.drawText(fit(c.label, colW, bold, 7), { x: M + i * colW, y, size: 7, font: bold }));
     y -= 12;
