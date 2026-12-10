@@ -40,7 +40,7 @@ export function PoForm({ customers, projects, services, initial }: { customers: 
                 <td className="p-1.5"><Input className="text-right" inputMode="decimal" value={l.quantity} onChange={(e) => setL(i, "quantity", e.target.value)} required aria-label="Quantity" /></td>
                 <td className="p-1.5"><Input className="text-right" inputMode="decimal" value={l.unitPrice} onChange={(e) => setL(i, "unitPrice", e.target.value)} required aria-label="Unit price" /></td>
                 <td className="num px-2 text-right">{valid(l) ? formatMoney(lineTotal(l.quantity, l.unitPrice), h.currency) : "—"}</td>
-                <td className="text-center">{lines.length > 1 && <button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))} aria-label="Remove line" className="text-muted-foreground hover:text-red-600"><Trash2 className="size-4" /></button>}</td>
+                <td className="text-center">{lines.length > 1 && <button suppressHydrationWarning type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))} aria-label="Remove line" className="text-muted-foreground hover:text-red-600"><Trash2 className="size-4" /></button>}</td>
               </tr>
             ))}
           </tbody>

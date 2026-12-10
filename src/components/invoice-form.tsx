@@ -48,7 +48,7 @@ export function InvoiceForm({ customers, readyWos, pos, invoices, taxRate, initi
           {custWos.length === 0 ? <p className="text-sm text-muted-foreground">No accepted, unbilled work orders for this customer in {h.currency}.</p> : (
             <div className="grid gap-2 md:grid-cols-2">{custWos.map((w) => (
               <label key={w.id} className="flex cursor-pointer items-start gap-2 rounded-md border p-2 text-sm hover:bg-muted/40">
-                <input type="checkbox" className="mt-1" checked={lines.some((l) => l.workOrderId === w.id)} onChange={() => toggle(w)} />
+                <input suppressHydrationWarning type="checkbox" className="mt-1" checked={lines.some((l) => l.workOrderId === w.id)} onChange={() => toggle(w)} />
                 <span className="flex-1"><b>{w.number}</b> {w.site && <span className="text-muted-foreground">· {w.site}</span>}<br /><span className="text-xs text-muted-foreground">{w.scope}</span></span>
                 <span className="num">{formatMoney(w.agreedRate, w.currency)}</span>
               </label>
@@ -66,7 +66,7 @@ export function InvoiceForm({ customers, readyWos, pos, invoices, taxRate, initi
                 <td className="p-1.5"><Input className="text-right" value={l.quantity} onChange={(e) => setL(i, "quantity", e.target.value)} aria-label="Quantity" /></td>
                 <td className="p-1.5"><Input className="text-right" value={l.unitPrice} onChange={(e) => setL(i, "unitPrice", e.target.value)} aria-label="Unit price" /></td>
                 <td className="num px-2 text-right">{ok(l) ? formatMoney(lineTotal(l.quantity, l.unitPrice), h.currency) : "—"}</td>
-                <td className="text-center"><button type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))} aria-label="Remove line" className="text-muted-foreground hover:text-red-600"><Trash2 className="size-4" /></button></td>
+                <td className="text-center"><button suppressHydrationWarning type="button" onClick={() => setLines(lines.filter((_, j) => j !== i))} aria-label="Remove line" className="text-muted-foreground hover:text-red-600"><Trash2 className="size-4" /></button></td>
               </tr>
             ))}
             {lines.length === 0 && <tr><td colSpan={5} className="px-3 py-4 text-center text-muted-foreground">Select work orders above or add a manual line.</td></tr>}

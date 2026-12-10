@@ -116,7 +116,7 @@ export function DataTable({ rows, columns, filters = [], exportName, pageSize = 
             <tr>
               {columns.map((c) => (
                 <th key={c.key} className={cn("whitespace-nowrap px-3 py-2 text-left font-medium", (c.type === "money" || c.type === "pct" || c.type === "number" || c.align === "right") && "text-right", c.hideBelow === "md" && "hidden md:table-cell", c.hideBelow === "lg" && "hidden lg:table-cell")}>
-                  <button className="inline-flex items-center gap-1 hover:text-foreground" onClick={() => setSort(sort?.key === c.key ? { key: c.key, dir: (sort.dir * -1) as 1 | -1 } : { key: c.key, dir: 1 })}>
+                  <button suppressHydrationWarning className="inline-flex items-center gap-1 hover:text-foreground" onClick={() => setSort(sort?.key === c.key ? { key: c.key, dir: (sort.dir * -1) as 1 | -1 } : { key: c.key, dir: 1 })}>
                     {c.label}
                     {sort?.key === c.key && (sort.dir === 1 ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
                   </button>

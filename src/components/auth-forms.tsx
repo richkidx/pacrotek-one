@@ -44,7 +44,7 @@ export function MfaForm() {
       <div><Label htmlFor="code">Authentication code</Label><Input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} required autoFocus /></div>
       {err && <Alert tone="red">{err}</Alert>}
       <Button type="submit" className="w-full">Verify</Button>
-      <button type="button" className="w-full text-center text-xs text-muted-foreground hover:underline" onClick={async () => { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }}>Cancel and sign out</button>
+      <button suppressHydrationWarning type="button" className="w-full text-center text-xs text-muted-foreground hover:underline" onClick={async () => { await fetch("/api/auth/logout", { method: "POST" }); router.push("/login"); }}>Cancel and sign out</button>
     </form>
   );
 }

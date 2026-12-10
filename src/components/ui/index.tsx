@@ -29,17 +29,17 @@ const buttonVariants = cva(
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> { asChild?: boolean }
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, asChild, ...props }, ref) => {
   const Comp = asChild ? Slot : "button";
-  return <Comp className={cn(buttonVariants({ variant, size }), className)} ref={ref} {...props} />;
+  return <Comp className={cn(buttonVariants({ variant, size }), className)} ref={ref} suppressHydrationWarning {...props} />;
 });
 Button.displayName = "Button";
 
 // ───────── Inputs ─────────
 const fieldCls = "flex w-full rounded-md border border-input bg-card px-3 py-1.5 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60";
-export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => <input ref={ref} className={cn(fieldCls, "h-9", className)} {...p} />);
+export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => <input ref={ref} suppressHydrationWarning className={cn(fieldCls, "h-9", className)} {...p} />);
 Input.displayName = "Input";
-export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...p }, ref) => <textarea ref={ref} className={cn(fieldCls, "min-h-[80px]", className)} {...p} />);
+export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...p }, ref) => <textarea ref={ref} suppressHydrationWarning className={cn(fieldCls, "min-h-[80px]", className)} {...p} />);
 Textarea.displayName = "Textarea";
-export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(({ className, ...p }, ref) => <select ref={ref} className={cn(fieldCls, "h-9 pr-8", className)} {...p} />);
+export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(({ className, ...p }, ref) => <select ref={ref} suppressHydrationWarning className={cn(fieldCls, "h-9 pr-8", className)} {...p} />);
 Select.displayName = "Select";
 export function Label({ className, ...p }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return <label className={cn("field-label mb-1 block", className)} {...p} />;

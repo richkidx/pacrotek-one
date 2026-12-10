@@ -30,7 +30,7 @@ export function NewUserForm({ roles, customers }: { roles: Array<[string, string
         <div><Label>Temporary password *</Label><Input type="password" autoComplete="new-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} required minLength={10} /><p className="mt-1 text-xs text-muted-foreground">≥10 chars with upper, lower and a digit</p></div>
         <div><Label>Customer (portal users only)</Label><Select value={f.customerId} onChange={(e) => setF({ ...f, customerId: e.target.value })}><option value="">—</option>{customers.map(([a, b]) => <option key={a} value={a}>{b}</option>)}</Select></div>
       </div>
-      <div><Label>Roles *</Label><div className="grid gap-1 sm:grid-cols-2">{roles.map(([k, n]) => <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={sel.includes(k)} onChange={() => setSel(sel.includes(k) ? sel.filter((x) => x !== k) : [...sel, k])} />{n}</label>)}</div></div>
+      <div><Label>Roles *</Label><div className="grid gap-1 sm:grid-cols-2">{roles.map(([k, n]) => <label key={k} className="flex items-center gap-2 text-sm"><input suppressHydrationWarning type="checkbox" checked={sel.includes(k)} onChange={() => setSel(sel.includes(k) ? sel.filter((x) => x !== k) : [...sel, k])} />{n}</label>)}</div></div>
       {error && <Alert tone="red">{error}</Alert>}
       <Button disabled={pending || sel.length === 0}>Create user</Button>
     </form>

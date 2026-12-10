@@ -19,7 +19,7 @@ export function SiteImport({ projects, customers, defaults }: { projects: Array<
         <div><Label>Customer / operator for these sites</Label><Select name="customerId" defaultValue={defaults.customerId ?? ""}><option value="">—</option>{customers.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select></div>
         <div><Label>Link to project (optional)</Label><Select name="projectId" defaultValue={defaults.projectId ?? ""}><option value="">—</option>{projects.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select></div>
       </div>
-      <div><Label>File (.xlsx or .csv)</Label><input name="file" type="file" accept=".xlsx,.csv" required className="block text-sm" /></div>
+      <div><Label>File (.xlsx or .csv)</Label><input suppressHydrationWarning name="file" type="file" accept=".xlsx,.csv" required className="block text-sm" /></div>
       <Button type="submit" disabled={busy}>{busy ? "Importing…" : "Import sites"}</Button>
       {err && <Alert tone="red">{err}</Alert>}
       {res && (

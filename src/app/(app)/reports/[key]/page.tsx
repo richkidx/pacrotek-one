@@ -24,10 +24,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         actions={<>{["pdf", "xlsx", "csv"].map((fmt) => <Button key={fmt} asChild variant="outline" size="sm"><a href={exp(fmt)}>{fmt.toUpperCase()}</a></Button>)}</>} />
       <Card className="mb-4"><CardBody>
         <form className="flex flex-wrap items-end gap-3 text-sm">
-          <label className="flex flex-col text-xs">From<input className={sel} type="date" name="from" defaultValue={sp.from} /></label>
-          <label className="flex flex-col text-xs">To<input className={sel} type="date" name="to" defaultValue={sp.to} /></label>
-          <label className="flex flex-col text-xs">Customer<select className={sel} name="customerId" defaultValue={sp.customerId ?? ""}><option value="">All</option>{customers.map(([a, b]) => <option key={a} value={a}>{b}</option>)}</select></label>
-          <label className="flex flex-col text-xs">Project<select className={sel} name="projectId" defaultValue={sp.projectId ?? ""}><option value="">All</option>{projects.map(([a, b]) => <option key={a} value={a}>{b}</option>)}</select></label>
+          <label className="flex flex-col text-xs">From<input suppressHydrationWarning className={sel} type="date" name="from" defaultValue={sp.from} /></label>
+          <label className="flex flex-col text-xs">To<input suppressHydrationWarning className={sel} type="date" name="to" defaultValue={sp.to} /></label>
+          <label className="flex flex-col text-xs">Customer<select suppressHydrationWarning className={sel} name="customerId" defaultValue={sp.customerId ?? ""}><option value="">All</option>{customers.map(([a, b]) => <option key={a} value={a}>{b}</option>)}</select></label>
+          <label className="flex flex-col text-xs">Project<select suppressHydrationWarning className={sel} name="projectId" defaultValue={sp.projectId ?? ""}><option value="">All</option>{projects.map(([a, b]) => <option key={a} value={a}>{b}</option>)}</select></label>
           <Button size="sm">Apply filters</Button>
         </form>
       </CardBody></Card>

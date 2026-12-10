@@ -52,7 +52,7 @@ export function AppShell({ nav, user, quickCreate, demo, showApprovals = false, 
           </li>
         ))}
       </ul>
-      <button onClick={toggle} className="hidden items-center gap-2 border-t border-white/10 px-4 py-2.5 text-xs text-blue-200/70 hover:text-white lg:flex" aria-label="Collapse sidebar">
+      <button suppressHydrationWarning onClick={toggle} className="hidden items-center gap-2 border-t border-white/10 px-4 py-2.5 text-xs text-blue-200/70 hover:text-white lg:flex" aria-label="Collapse sidebar">
         {collapsed ? <Icons.ChevronsRight className="size-4" /> : <><Icons.ChevronsLeft className="size-4" /> Collapse</>}
       </button>
     </nav>
@@ -147,7 +147,7 @@ function Notifications() {
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" className="z-50 w-[360px] rounded-md border bg-card shadow-lg">
-          <div className="flex items-center justify-between border-b px-3 py-2"><span className="text-sm font-semibold">Notifications</span><button className="text-xs text-primary" onClick={markAll}>Mark all read</button></div>
+          <div className="flex items-center justify-between border-b px-3 py-2"><span className="text-sm font-semibold">Notifications</span><button suppressHydrationWarning className="text-xs text-primary" onClick={markAll}>Mark all read</button></div>
           <div className="max-h-[420px] overflow-y-auto">
             {data.items.length === 0 && <p className="p-4 text-center text-sm text-muted-foreground">You&apos;re all caught up.</p>}
             {data.items.map((n) => (
@@ -175,7 +175,7 @@ function UserMenu({ user, showApprovals }: { user: { name: string; email: string
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="ml-1 flex items-center gap-2 rounded-md px-1.5 py-1 hover:bg-muted" aria-label="User menu">
+        <button suppressHydrationWarning className="ml-1 flex items-center gap-2 rounded-md px-1.5 py-1 hover:bg-muted" aria-label="User menu">
           <span className="flex size-8 items-center justify-center rounded-full bg-navy text-xs font-semibold text-white">{initials}</span>
           <span className="hidden text-left leading-tight md:block"><span className="block text-xs font-medium">{user.name}</span><span className="block text-[10px] text-muted-foreground">{user.roles.map((r) => r.replace(/_/g, " ").toLowerCase()).join(", ")}</span></span>
         </button>

@@ -43,9 +43,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <CardBody>
             <form className="mb-3 flex flex-wrap items-end gap-2 text-sm">
               <div className="flex gap-1">{GROUPS.map(([g, l]) => <Link key={g} href={`/finance?group=${g}${sp.from ? `&from=${sp.from}` : ""}${sp.to ? `&to=${sp.to}` : ""}`} className={cn("rounded-full border px-3 py-1 text-xs", group === g ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted")}>{l}</Link>)}</div>
-              <input type="hidden" name="group" value={group} />
-              <label className="ml-auto text-xs">From <input type="date" name="from" defaultValue={sp.from} className="ml-1 h-8 rounded border bg-background px-2" /></label>
-              <label className="text-xs">To <input type="date" name="to" defaultValue={sp.to} className="ml-1 h-8 rounded border bg-background px-2" /></label>
+              <input suppressHydrationWarning type="hidden" name="group" value={group} />
+              <label className="ml-auto text-xs">From <input suppressHydrationWarning type="date" name="from" defaultValue={sp.from} className="ml-1 h-8 rounded border bg-background px-2" /></label>
+              <label className="text-xs">To <input suppressHydrationWarning type="date" name="to" defaultValue={sp.to} className="ml-1 h-8 rounded border bg-background px-2" /></label>
               <Button size="sm" variant="outline">Apply</Button>
             </form>
             <DataTable exportName={`profitability-${group}`} rows={plain(rows.map((r) => ({ ...r })))} initialSort={{ key: "revenue", dir: -1 }} columns={[

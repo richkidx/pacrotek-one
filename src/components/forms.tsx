@@ -86,7 +86,7 @@ export function EntityForm({ fields, action, method = "POST", initial = {}, subm
           <div key={f.name} className={cn(f.span === 2 && "sm:col-span-2", f.span === 3 && "sm:col-span-2 lg:col-span-3", f.type === "textarea" && cols > 1 && !f.span && "sm:col-span-2")}>
             {f.type === "checkbox" ? (
               <label className="mt-5 flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={Boolean(values[f.name])} onChange={(e) => set(f.name, e.target.checked)} className="size-4 rounded border-input" />
+                <input suppressHydrationWarning type="checkbox" checked={Boolean(values[f.name])} onChange={(e) => set(f.name, e.target.checked)} className="size-4 rounded border-input" />
                 {f.label}
               </label>
             ) : (

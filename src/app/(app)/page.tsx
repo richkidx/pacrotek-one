@@ -33,7 +33,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
       {customers.length > 0 && (
         <form className="flex flex-wrap items-end gap-2 rounded-lg border bg-card p-3" method="get">
-          <label className="text-xs"><span className="field-label block">Month</span><input type="month" name="month" defaultValue={d.month} className="h-9 rounded-md border border-input bg-card px-2 text-sm" /></label>
+          <label className="text-xs"><span className="field-label block">Month</span><input suppressHydrationWarning type="month" name="month" defaultValue={d.month} className="h-9 rounded-md border border-input bg-card px-2 text-sm" /></label>
           <label className="text-xs"><span className="field-label block">Customer</span><Select name="customerId" defaultValue={sp.customerId ?? ""} className="w-52"><option value="">All customers</option>{customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></label>
           <label className="text-xs"><span className="field-label block">Project</span><Select name="projectId" defaultValue={sp.projectId ?? ""} className="w-44"><option value="">All projects</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.number}</option>)}</Select></label>
           <label className="text-xs"><span className="field-label block">Currency</span><Select name="currency" defaultValue={cur} className="w-24"><option>JMD</option><option>USD</option><option>EUR</option></Select></label>
