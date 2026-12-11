@@ -26,6 +26,7 @@ labelled with their phase, and say plainly that they are not built yet.
 | Payments | Recorded as pending; a different user must verify them before balances change; overpayment and duplicate-reference blocks |
 | Expenses | Mobile-friendly capture with receipt upload, approval workflow with threshold escalation, no self-approval, duplicate and unusual-amount flags, budget overrun alerts |
 | Finance | Multi-currency (JMD base; USD, EUR) with stored rate and rate date on every transaction; exchange-rate table; profitability by project, customer, service and month |
+| OHS document library | Controlled OHS documents (policies, procedures, risk assessments, method statements, permits, inspections, incident reports, toolbox talks, training records, certificates, SDS, emergency plans); automatic numbering (OHS-PRO-0001); version history kept forever; review/expiry dates with reminders; links to site, project, work order and employee; full-text search including the text inside PDF, Word, Excel and CSV files; confidential documents limited to OHS/HR/MD with every opening audited; archive instead of delete |
 | Reports | 10 reports with filters; PDF, Excel and CSV export (exports are audited) |
 | Admin | Users and roles, system settings (GCT, thresholds, automation switches), integration status, background jobs, audit log |
 | Background jobs | Postgres-backed queue with idempotency keys, retries and backoff; daily overdue, certification, fleet and summary scans |
@@ -45,6 +46,7 @@ npm run db:migrate            # apply migrations
 ```
 ```bash
 npm run db:seed               # roles + fictional demo data
+npm run db:seed:ohs           # (existing demo databases) add the demo OHS documents
 ```
 ```bash
 npm run dev                   # http://localhost:3000

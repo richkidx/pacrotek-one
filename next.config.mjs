@@ -16,7 +16,7 @@ const csp = [
 const nextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  serverExternalPackages: ["@prisma/client", "bcryptjs", "exceljs", "pdf-lib"],
+  serverExternalPackages: ["@prisma/client", "bcryptjs", "exceljs", "pdf-lib", "unpdf", "jszip"],
   async headers() {
     return [{ source: "/:path*", headers: [{ key: "Content-Security-Policy", value: csp }] }];
   },

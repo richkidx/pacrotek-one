@@ -23,6 +23,7 @@ import { submitExpense, decideExpense } from "../src/server/services/expenses";
 import { createRateCard, verifyRateVersion } from "../src/server/services/ratecards";
 import { addDays, addMonths, startOfMonth, todayJm } from "../src/lib/dates";
 import { D } from "../src/lib/money";
+import { seedOhsDemo } from "../src/server/seed/ohs-demo";
 
 const prisma = new PrismaClient();
 const PASSWORD = process.env.DEMO_PASSWORD || "Pacrotek!Demo2026";
@@ -365,6 +366,9 @@ async function main() {
   // ── OHS demo items (Phase 4 UI) ──
   await prisma.incident.create({ data: { occurredAt: addDays(today, -6), type: "NEAR_MISS", severity: "HIGH", description: "Dropped object from tower platform – exclusion zone held (demo)", status: "INVESTIGATING" } });
   await prisma.incident.create({ data: { occurredAt: addDays(today, -40), type: "INCIDENT", severity: "LOW", description: "Minor hand abrasion during cable dressing (demo)", status: "CLOSED" } });
+
+  // ── OHS document library (fictional documents) ──
+  await seedOhsDemo(prisma);
 
   // ── Equipment & inventory (Phase 2 UI) ──
   for (const [tag, name, cat] of [["EQ-001", "Drive test phone kit #1", "Drive testing phones"], ["EQ-002", "Drive test phone kit #2", "Drive testing phones"], ["EQ-003", "Scanner receiver", "Test equipment"], ["EQ-004", "Laptop – DT analysis", "Laptops"], ["EQ-005", "GPS puck", "GPS devices"], ["EQ-006", "Full-body harness set", "PPE"]] as const) {

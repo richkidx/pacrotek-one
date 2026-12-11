@@ -19,6 +19,7 @@ const ALLOWED: Record<string, { ext: string[]; magic: (b: Buffer) => boolean }> 
   "image/webp": { ext: [".webp"], magic: (b) => b.subarray(0, 4).toString() === "RIFF" && b.subarray(8, 12).toString() === "WEBP" },
   "application/pdf": { ext: [".pdf"], magic: (b) => b.subarray(0, 5).toString() === "%PDF-" },
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": { ext: [".xlsx"], magic: (b) => b[0] === 0x50 && b[1] === 0x4b },
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": { ext: [".docx"], magic: (b) => b[0] === 0x50 && b[1] === 0x4b },
   "text/csv": { ext: [".csv"], magic: (b) => !b.subarray(0, 512).includes(0) },
 };
 
@@ -37,7 +38,7 @@ export function validateUpload(fileName: string, mimeType: string, buf: Buffer) 
   if (buf.length > MAX_BYTES) throw new AppError("VALIDATION", `File exceeds ${MAX_BYTES / 1024 / 1024} MB`);
   const rule = ALLOWED[mimeType];
   const ext = path.extname(fileName).toLowerCase();
-  if (!rule || !rule.ext.includes(ext)) throw new AppError("VALIDATION", "File type not allowed (JPG, PNG, WEBP, PDF, XLSX, CSV)");
+  if (!rule || !rule.ext.includes(ext)) throw new AppError("VALIDATION", "File type not allowed (JPG, PNG, WEBP, PDF, DOCX, XLSX, CSV)");
   if (!rule.magic(buf)) throw new AppError("VALIDATION", "File content does not match its type");
 }
 

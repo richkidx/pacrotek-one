@@ -8,7 +8,7 @@ import { claimJobs, completeJob, failJob, enqueueJob } from "./queue";
 import { handlers } from "./handlers";
 import { isoDateJm } from "@/lib/dates";
 
-const SCHEDULED = ["OVERDUE_INVOICE_SCAN", "CERT_EXPIRY_SCAN", "FLEET_DUE_SCAN", "DAILY_OPS_SUMMARY"];
+const SCHEDULED = ["OVERDUE_INVOICE_SCAN", "CERT_EXPIRY_SCAN", "OHS_REVIEW_SCAN", "FLEET_DUE_SCAN", "DAILY_OPS_SUMMARY"];
 
 export async function scheduleDaily() {
   const day = isoDateJm();

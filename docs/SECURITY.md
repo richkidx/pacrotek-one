@@ -28,6 +28,13 @@
 - CSRF: state-changing API calls must come from the same origin (Origin/Referer check) and use SameSite cookies.
 - The demo seed contains only fictional data and is clearly labelled.
 
+## OHS documents
+
+- `ohs.read` (all staff roles and contractors) lists, searches and opens non-confidential OHS documents; `ohs.write` (MD, OHS officer, operations and project managers) uploads, revises, edits and archives; `ohs.confidential` (MD, OHS officer, HR) is needed to see confidential documents such as incident reports. All checks are in `src/server/services/ohs.ts`, so the API, the pages, global search and file links enforce them alike; a document the caller may not see answers "not found".
+- Files are opened through `/api/ohs/documents/:id/open`, which checks permission, writes an audit entry and redirects to a 2-minute signed link. The generic upload endpoint refuses OHS files and the general Documents page does not list them.
+- Text extracted from files is used only for search: it is never rendered as HTML, executed or sent to an AI model. Search terms are reduced to letters and digits before they reach the full-text query.
+- Versions are append-only (database trigger); documents are archived with a reason, never deleted. Review reminders do not include the titles of confidential documents.
+
 ## Integrity and audit
 - `audit_logs` records who did what and when, with before/after values and the reason. A database trigger makes it **append-only**.
 - Issued invoices are **immutable** at the database level. Corrections are made with credit/debit notes or rate-correction documents.

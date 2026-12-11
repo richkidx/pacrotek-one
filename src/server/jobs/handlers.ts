@@ -48,6 +48,23 @@ export const handlers: Record<string, (payload: Record<string, unknown>) => Prom
     return { expiring: certs.length };
   },
 
+  /** OHS documents whose review / expiry date is within 30 days or has passed (reminder once a week per document). */
+  async OHS_REVIEW_SCAN() {
+    const today = todayJm();
+    const docs = await prisma.ohsDocument.findMany({ where: { status: "ACTIVE", reviewDate: { lte: addDays(today, 30) } }, select: { id: true, number: true, title: true, reviewDate: true, ownerId: true, confidential: true } });
+    const week = isoDateJm().slice(0, 8) + String(Math.ceil(Number(isoDateJm().slice(8, 10)) / 7));
+    const { notifyUsers } = await import("../services/notifications");
+    for (const d of docs) {
+      const overdue = d.reviewDate! < today;
+      // Titles of confidential documents are not put into notifications.
+      const label = d.confidential ? `${d.number} (confidential)` : `${d.number} ${d.title}`;
+      const n = { type: "OHS_REVIEW_DUE", title: `${label}: review ${overdue ? "overdue since" : "due"} ${d.reviewDate!.toISOString().slice(0, 10)}`, link: `/ohs/${d.id}`, severity: overdue ? "HIGH" : "MEDIUM", dedupeKey: `ohs-review:${d.id}:${week}` } as const;
+      await notifyRoles(["OHS_OFFICER"], n);
+      if (d.ownerId && !d.confidential) await notifyUsers([d.ownerId], { ...n, dedupeKey: `ohs-review-owner:${d.id}:${week}` });
+    }
+    return { due: docs.length };
+  },
+
   /** Automation 11: vehicle service / document renewals due. */
   async FLEET_DUE_SCAN() {
     const soon = addDays(todayJm(), 14);

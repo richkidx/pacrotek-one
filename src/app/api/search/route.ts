@@ -19,6 +19,10 @@ export const GET = route(async ({ ctx, req }) => {
   if (can(ctx, "sites.read")) tasks.push(prisma.site.findMany({ where: { deletedAt: null, OR: [{ siteCode: c }, { name: c }] }, take: 5 }).then((r) => { out.push(...r.map((x) => ({ type: "Site", label: `${x.siteCode} · ${x.name}`, href: `/sites/${x.id}` }))); }));
   if (can(ctx, "invoices.read")) tasks.push(prisma.invoice.findMany({ where: { OR: [{ number: c }, { externalId: c }] }, take: 5, include: { customer: true } }).then((r) => { out.push(...r.map((x) => ({ type: "Invoice", label: x.number, sub: x.customer.name, href: `/invoices/${x.id}` }))); }));
   if (can(ctx, "po.read")) tasks.push(prisma.purchaseOrder.findMany({ where: { deletedAt: null, poNumber: c }, take: 5, include: { customer: true } }).then((r) => { out.push(...r.map((x) => ({ type: "PO", label: x.poNumber, sub: x.customer.name, href: `/purchase-orders/${x.id}` }))); }));
+  if (can(ctx, "ohs.read")) {
+    tasks.push(prisma.ohsDocument.findMany({ where: { status: "ACTIVE", ...(can(ctx, "ohs.confidential") ? {} : { confidential: false }), OR: [{ number: c }, { title: c }, { tags: { has: q.toLowerCase() } }] }, take: 5, orderBy: { updatedAt: "desc" } })
+      .then((r) => { out.push(...r.map((x) => ({ type: "OHS", label: `${x.number} · ${x.title}`, href: `/ohs/${x.id}` }))); }));
+  }
   await Promise.all(tasks);
   return out;
 });

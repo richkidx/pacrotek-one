@@ -19,7 +19,7 @@ export const NAV: NavItem[] = [
   { key: "fleet", label: "Fleet", href: "/fleet", icon: "Truck", perms: ["teams.read", "workorders.assign"] },
   { key: "equipment", label: "Equipment", href: "/equipment", icon: "Wrench", perms: ["teams.read", "workorders.assign"], phase: 2 },
   { key: "inventory", label: "Inventory", href: "/inventory", icon: "Boxes", perms: ["teams.read", "workorders.assign"], phase: 2 },
-  { key: "ohs", label: "OHS", href: "/ohs", icon: "HardHat", perms: ["dashboard.view"], phase: 4 },
+  { key: "ohs", label: "OHS", href: "/ohs", icon: "HardHat", perms: ["ohs.read"] },
   { key: "quality", label: "Quality Assurance", href: "/quality", icon: "BadgeCheck", perms: ["workorders.read_all"], phase: 4 },
   { key: "documents", label: "Documents", href: "/documents", icon: "Files", perms: ["dashboard.view"], phase: 2 },
   { key: "email", label: "Email Center", href: "/email", icon: "Mail", perms: ["invoices.read", "workorders.write"], phase: 3 },
